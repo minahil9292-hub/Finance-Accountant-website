@@ -1,0 +1,10 @@
+.contact-card { background: #fff; border: 1px solid rgba(10,35,66,0.08); border-radius: 24px; padding: 36px; box-shadow: 0 20px 60px rgba(10,35,66,0.10); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 639px) { .form-row { grid-template-columns: 1fr; } }
+.contact-card label { display: block; font-size: 14px; color: #0A2342; margin-bottom: 12px; }
+.contact-card input, .contact-card select, .contact-card textarea { width: 100%; padding: 13px 16px; border: 1.5px solid rgba(10,35,66,0.15); border-radius: 12px; font: inherit; background: #fff; margin-top: 6px; }
+.contact-card input:focus, .contact-card select:focus, .contact-card textarea:focus { border-color: #7ED348; box-shadow: 0 0 0 4px rgba(126,211,72,0.2); outline: none; }
+.err { color: #D64545; font-size: 12px; display: block; margin-top: 4px; }
+.hp { position: absolute; left: -9999px; }
+.submit-btn { width: 100%; background: linear-gradient(#0A2342, #14365F); color: #fff; border: none; border-radius: 999px; padding: 15px; font-weight: 700; cursor: pointer; }
+.submit-btn:hover { transform: translateY(-2px); }

@@ -1,0 +1,359 @@
+/* ---------- Packages section ---------- */
+
+.packages-section {
+  padding: 96px 0;
+  background: #F8F9F5;
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 639px) {
+  .packages-section {
+    padding: 64px 0;
+  }
+}
+
+.packages-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 64px;
+}
+
+.packages-label {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #5DB82E;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.packages-title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  color: #0A2342;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.packages-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #5B6B7F;
+}
+
+/* ---------- Cards grid ---------- */
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+  padding-top: 16px;
+}
+
+@media (min-width: 1024px) {
+  .packages-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.packages-grid > * {
+  min-width: 0;
+}
+
+/* ---------- Package card ---------- */
+
+.package-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+  border-radius: 24px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.package-card--normal {
+  background: #ffffff;
+  border: 1px solid rgba(10, 35, 66, 0.08);
+  box-shadow: 0 6px 18px rgba(10, 35, 66, 0.05);
+}
+
+.package-card--featured {
+  background: #0A2342;
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(10, 35, 66, 0.25);
+}
+
+@media (min-width: 1024px) {
+  .package-card--featured {
+    transform: scale(1.04);
+  }
+}
+
+.package-card:hover {
+  box-shadow: 0 20px 40px rgba(10, 35, 66, 0.15);
+}
+
+/* ---------- "MOST POPULAR" badge ---------- */
+
+.package-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #7ED348;
+  color: #0A2342;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* ---------- Card content ---------- */
+
+.package-card__title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #0A2342;
+  margin-bottom: 8px;
+}
+
+.package-card--featured .package-card__title {
+  color: #ffffff;
+}
+
+.package-card__desc {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #5B6B7F;
+  min-height: 3em;
+}
+
+.package-card--featured .package-card__desc {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Price row — same height across all cards */
+.package-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 64px;
+  margin: 20px 0 24px;
+}
+
+.package-card__price {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #0A2342;
+  line-height: 1;
+}
+
+.package-card--featured .package-card__price {
+  color: #7ED348;
+}
+
+.package-card__period {
+  font-size: 0.95rem;
+  color: #5B6B7F;
+}
+
+.package-card--featured .package-card__period {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Feature list ---------- */
+
+.package-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-grow: 1;
+}
+
+.package-features li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.package-features__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(126, 211, 72, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.package-card--featured .package-features__icon {
+  background: rgba(126, 211, 72, 0.25);
+}
+
+.package-features__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.package-features__text {
+  font-size: 0.92rem;
+  color: #5B6B7F;
+}
+
+.package-card--featured .package-features__text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Card button ---------- */
+
+.package-card__btn {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.package-card__btn--normal {
+  background: transparent;
+  border: 2px solid #0A2342;
+  color: #0A2342;
+}
+
+.package-card__btn--normal:hover {
+  background: #0A2342;
+  color: #ffffff;
+}
+
+.package-card__btn--featured {
+  background: #7ED348;
+  color: #0A2342;
+}
+
+.package-card__btn--featured:hover {
+  background: #5DB82E;
+  transform: translateY(-2px);
+}
+
+/* ---------- Why Choose Us ---------- */
+
+.why-choose-us-section {
+  padding: 96px 0;
+  background: #F8F9F5;
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 639px) {
+  .why-choose-us-section {
+    padding: 64px 0;
+  }
+}
+
+.why-choose-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .why-choose-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.why-choose-grid > * {
+  min-width: 0;
+}
+
+.why-choose-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 35, 66, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(10, 35, 66, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.why-choose-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(10, 35, 66, 0.12);
+  border-color: rgba(126, 211, 72, 0.6);
+}
+
+@media (max-width: 639px) {
+  .why-choose-card {
+    padding: 24px;
+  }
+}
+
+.why-choose__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(126, 211, 72, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.why-choose-card:hover .why-choose__icon {
+  transform: scale(1.08);
+}
+
+.why-choose__title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0A2342;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.why-choose__desc {
+  font-size: 0.97rem;
+  line-height: 1.7;
+  color: #5B6B7F;
+}
+
+/* ---------- Focus styles ---------- */
+@media (hover: hover) {
+  .nav-link:focus {
+    outline: none;
+  }
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #7ED348;
+  outline-offset: 4px;
+}

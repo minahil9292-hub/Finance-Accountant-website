@@ -1,0 +1,37 @@
+.about-banner {
+  position: relative;
+  min-height: 520px;
+  padding-top: 120px;
+  padding-bottom: 70px;
+  background-image: linear-gradient(to right, rgba(11,31,58,0.85), rgba(11,31,58,0.1)), url('/images/banner_image_1.jpg');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+}
+.about-banner .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.about-banner__content { max-width: 650px; animation: fadeUp 0.8s ease-out; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.about-banner__crumb { color: rgba(255,255,255,0.8); margin-bottom: 16px; font-size: 14px; }
+.about-banner__crumb a { color: rgba(255,255,255,0.7); text-decoration: none; }
+.about-banner__crumb strong { color: #fff; }
+.about-banner__pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.15); color: #fff; font-size: 12px; font-weight: 600; margin-bottom: 20px; backdrop-filter: blur(4px); }
+.about-banner__dot { width: 8px; height: 8px; border-radius: 50%; background: #7ED348; }
+.about-banner__title { color: #fff; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.2; margin: 0 0 16px; }
+.about-banner__title em { color: #7ED348; font-style: italic; }
+.about-banner__desc { color: rgba(255,255,255,0.85); font-size: 17px; line-height: 1.6; margin: 0 0 24px; }
+.about-banner__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.about-banner__btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+.about-banner__btn--solid { background: #7ED348; color: #0A2342; }
+.about-banner__btn--outline { border: 2px solid #fff; color: #fff; background: transparent; }
+.about-banner__btn--outline:hover { background: #fff; color: #0A2342; }
+@media (max-width: 768px) {
+  .about-banner { min-height: 440px; background-image: linear-gradient(rgba(11,31,58,0.75), rgba(11,31,58,0.75)), url('/images/banner_image_1.jpg'); background-position: 70% center; }
+  .about-banner__content { text-align: left; }
+  .about-banner__btns { flex-direction: column; }
+  .about-banner__btn { width: 100%; }
+  .page-banner { background-image: linear-gradient(rgba(11,31,58,0.85), rgba(11,31,58,0.85)) !important; }
+}
+
+.page-banner .about-banner__btn--outline:hover { background: #fff !important; color: #0A2342 !important; }

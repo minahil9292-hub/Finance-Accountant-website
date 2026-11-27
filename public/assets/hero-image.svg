@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2c4f8e"/>
+      <stop offset="100%" style="stop-color:#08213D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#80DD4D"/>
+      <stop offset="100%" style="stop-color:#5fa035"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- Decorative circles -->
+  <circle cx="650" cy="200" r="120" fill="rgba(128,221,77,0.15)"/>
+  <circle cx="680" cy="230" r="80" fill="rgba(128,221,77,0.25)"/>
+  <circle cx="150" cy="650" r="100" fill="rgba(128,221,77,0.12)"/>
+
+  <!-- Chart bars -->
+  <rect x="120" y="480" width="60" height="220" rx="4" fill="url(#accent)" opacity="0.8"/>
+  <rect x="200" y="420" width="60" height="280" rx="4" fill="url(#accent)" opacity="0.9"/>
+  <rect x="280" y="380" width="60" height="320" rx="4" fill="#fff" opacity="0.9"/>
+  <rect x="360" y="340" width="60" height="360" rx="4" fill="url(#accent)" opacity="0.95"/>
+  <rect x="440" y="300" width="60" height="400" rx="4" fill="url(#accent)"/>
+
+  <!-- Chart line -->
+  <polyline points="150,560 230,500 310,440 390,380 470,320 550,280"
+    fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+  <!-- Person silhouette (abstract) -->
+  <circle cx="600" cy="580" r="50" fill="rgba(255,255,255,0.2)"/>
+  <ellipse cx="600" cy="700" rx="80" ry="40" fill="rgba(255,255,255,0.15)"/>
+
+  <!-- Subtle grid -->
+  <g stroke="rgba(255,255,255,0.05)" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100"/>
+    <line x1="0" y1="200" x2="800" y2="200"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="400" x2="800" y2="400"/>
+    <line x1="0" y1="500" x2="800" y2="500"/>
+    <line x1="0" y1="600" x2="800" y2="600"/>
+    <line x1="0" y1="700" x2="800" y2="700"/>
+  </g>
+</svg>

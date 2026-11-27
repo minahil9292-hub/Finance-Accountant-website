@@ -1,0 +1,55 @@
+export const pricingPlans = [
+  {
+    id: 1,
+    name: 'Basic',
+    price: 99,
+    period: '/month',
+    description: 'Perfect for small businesses just starting out.',
+    features: [
+      'Monthly Bookkeeping',
+      'Bank Reconciliation',
+      'Basic Financial Reports',
+      'Email Support',
+      '1 Tax Consultation / Year',
+    ],
+    cta: 'Get Started',
+    highlighted: false,
+  },
+  {
+    id: 2,
+    name: 'Professional',
+    price: 249,
+    period: '/month',
+    description: 'Ideal for growing businesses with ongoing needs.',
+    features: [
+      'Full Accounting & Bookkeeping',
+      'Monthly Financial Statements',
+      'Tax Planning & Preparation',
+      'Priority Email Support',
+      'Quarterly Business Reviews',
+      'Unlimited Tax Consultations',
+    ],
+    cta: 'Most Popular',
+    highlighted: true,
+  },
+  {
+    id: 3,
+    name: 'Business',
+    price: 499,
+    period: '/month',
+    description: 'Comprehensive solution for established enterprises.',
+    features: [
+      'Dedicated Accountant',
+      'Full Service Accounting',
+      'Advanced Financial Reporting',
+      'Tax Strategy & Compliance',
+      'Monthly Advisory Calls',
+      'M&A Support',
+      '24/7 Phone Support',
+    ],
+    cta: 'Contact Sales',
+    highlighted: false,
+  },
+];
+
+export default pricingPlans;

@@ -1,0 +1,197 @@
+/* ---------- About section ---------- */
+
+.about-section {
+  padding: 112px 0 96px;
+  background: #ffffff;
+  scroll-margin-top: 96px;
+}
+
+@media (max-width: 639px) {
+  .about-section {
+    padding: 64px 0;
+  }
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about-grid > * {
+  min-width: 0;
+}
+
+/* ---------- Image side ---------- */
+
+.about-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  overflow: visible;
+  background: linear-gradient(135deg, #0A2342, #1E3A5F);
+  border-radius: 24px;
+}
+
+.about-image-wrap::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 120px;
+  height: 120px;
+  background: rgba(126, 211, 72, 0.25);
+  border-radius: 24px;
+  z-index: 0;
+}
+
+.about-image {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 24px;
+  display: block;
+  box-shadow: 0 20px 60px rgba(10, 35, 66, 0.15);
+}
+
+.about-image-fallback {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0A2342, #1E3A5F);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ---------- "10+" badge ---------- */
+
+.about-badge {
+  position: absolute;
+  bottom: -24px;
+  left: -24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px 28px;
+  min-width: 170px;
+  height: auto;
+  background: #7ED348;
+  color: #0A2342;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(10, 35, 66, 0.18);
+  z-index: 20;
+}
+
+.about-badge__number {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #0A2342;
+}
+
+.about-badge__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0A2342;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .about-badge {
+    bottom: -16px;
+    left: 16px;
+    padding: 14px 20px;
+  }
+
+  .about-badge__number {
+    font-size: 1.8rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-image-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .about-image-wrap {
+    height: 320px;
+  }
+}
+
+.about-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-checklist li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.about-checklist__icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(126, 211, 72, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-checklist__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Button ---------- */
+
+.about-cta {
+  margin-top: 24px;
+}
+
+/* ---------- Focus styles for nav links ---------- */
+@media (hover: hover) {
+  .nav-link:focus {
+    outline: none;
+  }
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #7ED348;
+  outline-offset: 4px;
+}
+.about-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 24px;
+  z-index: 10;
+  box-shadow: 0 20px 60px rgba(10, 35, 66, 0.15);
+}

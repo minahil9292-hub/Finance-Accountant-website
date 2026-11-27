@@ -1,0 +1,30 @@
+@keyframes heroUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-badge { animation: heroUp .6s ease both; }
+.hero-title { animation: heroUp .7s ease .1s both; }
+.hero-text { animation: heroUp .7s ease .2s both; }
+.hero-buttons { animation: heroUp .7s ease .3s both; }
+.trust-row { animation: heroUp .7s ease .4s both; }
+@keyframes heroIn { from { opacity: 0; transform: translateX(40px) scale(.96); } to { opacity: 1; transform: none; } }
+.dash-card { animation: heroIn .9s ease .25s both; }
+@keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar { transform-box: fill-box; transform-origin: bottom; animation: barGrow .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes popIn { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+.float-1 { animation: popIn .5s ease 1s both, floaty 5s ease-in-out 1.5s infinite alternate; }
+.float-2 { animation: popIn .5s ease 1.2s both, floaty 5s ease-in-out 1.7s infinite alternate; }
+.hero-title span { background-size: 200% auto; animation: shimmer 4s linear infinite; }
+@keyframes shimmer { to { background-position: 200% center; } }
+.hero-buttons .btn-primary { animation: pulseGlow 2.4s ease-out infinite; transition: transform .2s ease; }
+.hero-buttons .btn-primary:hover { transform: translateY(-2px); }
+@keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(10,35,66,.35); } 70% { box-shadow: 0 0 0 14px rgba(10,35,66,0); } 100% { box-shadow: 0 0 0 0 rgba(10,35,66,0); } }
+.trust-card { transition: transform .25s ease, box-shadow .25s ease; }
+.trust-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(10,35,66,.12); }
+.hero-inner { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+@keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.hero-float { animation: floatY 3s ease-in-out infinite; }
+.hero-float--top-right { animation-delay: .2s; }
+.hero-float--bottom-left { animation-delay: 1s; }
+.hero-dashboard { animation: floatY 3s ease-in-out infinite; animation-delay: .5s; }
+@keyframes barLoop { from { transform: scaleY(.7); } to { transform: scaleY(1); } }
+.bar { animation: barGrow .7s cubic-bezier(.2,.8,.2,1) both, barLoop 2.4s ease-in-out .7s infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) { .hero-badge, .hero-title, .hero-text, .hero-buttons, .trust-row, .dash-card, .bar, .float-1, .float-2, .hero-title span, .hero-buttons .btn-primary, .hero-float, .hero-dashboard { animation: none !important; opacity: 1 !important; transform: none !important; } }

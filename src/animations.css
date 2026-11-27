@@ -1,0 +1,16 @@
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-zoom { transform: scale(.94); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+html:not(.js) .reveal { opacity: 1; transform: none; }
+.card-hover { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(10,35,66,0.12); }
+.btn-anim { transition: transform .2s ease, box-shadow .2s ease; }
+.btn-anim:hover { transform: translateY(-2px); }
+.btn-anim:active { transform: scale(.97); }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: #7ED348; z-index: 9999; }
+.heading-accent::after { content: ""; display: block; width: 0; height: 3px; background: #7ED348; border-radius: 2px; margin: 12px auto 0; transition: width .8s ease .3s; }
+.is-visible .heading-accent::after, .heading-accent.is-visible::after { width: 64px; }
+body { overflow-x: clip; }

@@ -1,0 +1,271 @@
+/* ---------- Hero custom styles ---------- */
+
+.hero-section {
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+/* Grid children must not collapse inside the grid */
+.hero-grid > * {
+  min-width: 0;
+}
+
+/* ---------- Dashboard mockup ---------- */
+
+.hero-visual-wrap {
+  width: 100%;
+  max-width: 560px;
+  min-height: 440px;
+  position: relative;
+  justify-self: end;
+}
+
+@media (max-width: 1023px) {
+  .hero-visual-wrap {
+    justify-self: center;
+  }
+}
+
+.hero-dashboard {
+  width: 100%;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 35, 66, 0.08);
+  box-shadow: 0 20px 60px rgba(10, 35, 66, 0.12);
+  padding: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-dashboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.hero-dashboard__title {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0A2342;
+}
+
+.hero-dashboard__pill {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5DB82E;
+  background: rgba(126, 211, 72, 0.12);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.hero-dashboard__chart {
+  width: 100%;
+  height: 160px;
+  display: block;
+}
+
+.hero-dashboard__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.hero-dashboard__stat {
+  background: #F8F9F5;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.hero-dashboard__stat-label {
+  font-size: 11px;
+  color: #5B6B7F;
+  margin-bottom: 4px;
+}
+
+.hero-dashboard__stat-value {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0A2342;
+}
+
+/* ---------- Floating cards ---------- */
+
+.hero-float {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(10, 35, 66, 0.15);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.hero-float__text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0A2342;
+}
+
+.hero-float__sub {
+  font-size: 11px;
+  color: #5B6B7F;
+}
+
+.hero-float--top-right {
+  top: -36px;
+  right: -24px;
+}
+
+.hero-float--bottom-left {
+  bottom: -22px;
+  left: -22px;
+}
+
+@media (max-width: 1023px) {
+  .hero-float--top-right {
+    top: 8px;
+    right: 8px;
+  }
+  .hero-float--bottom-left {
+    bottom: 8px;
+    left: 8px;
+  }
+}
+
+.hero-float__check {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(126, 211, 72, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-float__growth {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7ED348;
+}
+
+/* Float animation — respects prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float {
+    animation: heroFloat 5s ease-in-out infinite alternate;
+  }
+  .hero-float--top-right {
+    animation-delay: 0.4s;
+  }
+  .hero-float--bottom-left {
+    animation-delay: 0.9s;
+  }
+}
+
+@keyframes heroFloat {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+/* ---------- Entrance animation (CSS-only, visible by default) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-fade {
+    opacity: 1;
+    animation: heroFade 0.6s ease-out both;
+  }
+  .hero-fade-delay-1 {
+    animation-delay: 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fade,
+  .hero-fade-delay-1 {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Trust cards ---------- */
+
+.hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.hero-trust__card {
+  flex: 1 1 160px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 35, 66, 0.08);
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(10, 35, 66, 0.04);
+}
+
+.hero-trust__number {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0A2342;
+  line-height: 1.1;
+}
+
+.hero-trust__number::after {
+  content: ' ·';
+  color: #7ED348;
+}
+
+.hero-trust__label {
+  font-size: 12px;
+  color: #5B6B7F;
+  margin-top: 4px;
+}
+
+/* ---------- Scroll indicator removed ---------- */
+
+/* ---------- Certification strip (own block below hero) ---------- */
+
+.hero-cert-strip {
+  background: #ffffff;
+  border-top: 1px solid rgba(10, 35, 66, 0.06);
+  padding: 20px 0;
+}
+
+.hero-buttons .btn-primary:hover { background: linear-gradient(135deg, #0A2342, #14365F); }
+
+@media (max-width: 639px) {
+  .hero-buttons .btn-primary { width: 100%; }
+}

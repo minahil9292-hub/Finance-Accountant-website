@@ -1,0 +1,482 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0A2342;
+  --color-navy-light: #142A4A;
+  --color-lime: #7ED348;
+  --color-lime-hover: #5DB82E;
+  --color-grey-placeholder: #c7c7c7;
+  --color-grey-light: #F8F9F5;
+  --color-grey-text: #4a4a4a;
+  --color-grey-border: #e2e2e2;
+  --radius-card: 12px;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.10);
+  --min-height-hero: 90vh;
+  --min-height-hero-lg: 95vh;
+  --container: 1200px;
+  --width-logo: 135px;
+  --width-logo-sm: 120px;
+  --width-logo-lg: 150px;
+}
+
+@tailwind base;
+@tailwind components;
+
+/* ---------- Custom component classes ---------- */
+/* Wrapped in @layer components so Tailwind utilities (e.g. border-white, 
+   text-white) can override these base styles when used inline. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 12px 32px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    background: var(--lime);
+    color: var(--navy);
+    box-shadow: 0 4px 14px rgba(128, 221, 77, 0.4);
+  }
+
+  .btn-primary:hover {
+    background: var(--lime-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(128, 221, 77, 0.5);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+  }
+
+  .btn-outline:hover {
+    background: var(--navy);
+    color: #fff;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--lime);
+    border: 1px solid var(--lime);
+    font-size: 0.85rem;
+    padding: 8px 20px;
+  }
+
+  .btn-ghost:hover {
+    background: var(--lime);
+    color: var(--navy);
+  }
+
+  .grey-block {
+    background: var(--placeholder);
+  }
+
+  /* Logo filter: inverts navy logo to white for visibility over dark hero bg.
+     Applied only when navbar is NOT scrolled (transparent over navy hero). */
+  .logo-invert {
+    filter: brightness(0) invert(1);
+  }
+
+  .play-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--lime);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 6px 20px rgba(128, 221, 77, 0.45);
+  }
+
+  .play-btn:hover {
+    transform: scale(1.08);
+  }
+
+  .play-btn svg {
+    margin-left: 3px;
+  }
+
+  .dot-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .dot-row span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--placeholder);
+    transition: background 0.25s ease;
+  }
+
+  .dot-row span.active {
+    background: var(--lime);
+  }
+
+  .social-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--lime);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    transition: transform 0.25s ease;
+  }
+
+  .social-circle:hover {
+    transform: translateY(-3px);
+  }
+
+  .underline-link {
+    color: var(--text-grey);
+    text-decoration: none;
+    border-bottom: 1px solid var(--lime);
+    padding-bottom: 2px;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+  }
+
+  .underline-link:hover {
+    color: var(--lime);
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  .faq-answer p {
+    padding-bottom: 20px;
+    color: var(--text-grey);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--navy);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(128, 221, 77, 0.4);
+    transition: transform 0.25s ease;
+    z-index: 40;
+  }
+
+  .scroll-top:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@tailwind utilities;
+
+/* ---------- Base / layout styles ---------- */
+:root {
+  --navy: #08213D;
+  --navy-light: #0B2340;
+  --lime: #80DD4D;
+  --lime-hover: #66b83d;
+  --placeholder: #c7c7c7;
+  --bg-light: #f6f6f5;
+  --white: #ffffff;
+  --text-grey: #4a4a4a;
+  --border: #e2e2e2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text-grey);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Shared centered container used by every section.
+   Named `.section-container` to avoid clashing with Tailwind v4's
+   built-in `.container` utility (which caps at 96rem / 1536px). */
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Kept for backward compatibility with the navbar (unchanged design). */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+/* Prevent any section from hiding behind the fixed navbar when
+   navigated to via an anchor link. */
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* NOTE: The shared `.container` class is defined above (max-width 1280px,
+   margin 0 auto, padding 0 24px). The old `.site-container` was removed so
+   every section uses the same centered container and aligns with the logo. */
+
+/* Hero layout — custom values that Tailwind v4 arbitrary-value syntax
+   does not reliably generate (e.g. pt-[120px], grid-cols-[1.05fr_0.95fr]).
+   Full hero styles now live in src/components/hero/hero.css. */
+.hero-section {
+  padding-top: 120px;
+  padding-bottom: 64px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .hero-section {
+    padding-top: 120px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.section-heading h2 {
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.section-heading p {
+  color: var(--text-grey);
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ---------- Hero dashboard animations ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes floatDelayed {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes barGrow {
+  from {
+    height: 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatDelayed 5s ease-in-out infinite 0.6s;
+}
+
+.animate-bar-grow {
+  animation: barGrow 0.7s ease-out both;
+}
+.avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 50%; display: block; }
+
+html { scroll-behavior: smooth; }
+
+/* Interaction animations */
+button, .btn-primary, .btn-outline, .btn-ghost, a[role="button"] {
+  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+button:hover, .btn-primary:hover, .btn-outline:hover, .btn-ghost:hover {
+  transform: translateY(-2px);
+}
+button:active, .btn-primary:active, .btn-outline:active, .btn-ghost:active {
+  transform: scale(0.97);
+}
+
+.nav-link span:last-child { transform-origin: left; }
+
+/* Button shine */
+.btn-primary, .about-banner__btn--solid { position: relative; overflow: hidden; }
+.btn-primary::after, .about-banner__btn--solid::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transform: skewX(-20deg); transition: left 600ms ease;
+}
+.btn-primary:hover::after, .about-banner__btn--solid:hover::after { left: 120%; }
+
+/* Gradient text move */
+@keyframes gradientMove { to { background-position: 200% center; } }
+
+/* Animated blurred green circles */
+.hero-section::after, .cta-section::after {
+  content: ""; position: absolute; width: 380px; height: 380px; border-radius: 50%;
+  background: rgba(126,211,72,0.20); filter: blur(80px); pointer-events: none; z-index: 0;
+  animation: blobFloat 9s ease-in-out infinite;
+}
+.hero-section::after { top: -80px; right: -60px; }
+.cta-section::after { bottom: -100px; left: -60px; animation-delay: 1.5s; }
+@keyframes blobFloat { 0%,100% { transform: translateY(0) translateX(0); } 50% { transform: translateY(-24px) translateX(16px); } }
+
+/* Section divider */
+.section + .section { position: relative; }
+.section + .section::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to bottom, rgba(10,35,66,0.04), transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .about-banner__btn--solid { animation: none !important; }
+  .hero-section::after, .cta-section::after { animation: none !important; }
+  .hero-title span { animation: none !important; }
+}
+
+@keyframes pulseGreen { 0%,100% { box-shadow: 0 0 0 0 rgba(126,211,72,0.45); } 50% { box-shadow: 0 0 0 10px rgba(126,211,72,0); } }
+.btn-primary, .about-banner__btn--solid { animation: pulseGreen 3s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary, .about-banner__btn--solid { animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
